@@ -1,0 +1,34 @@
+{
+  "timestamp": "2025-08-16T14:55:56.400767",
+  "database_path": "performance_test.db",
+  "database_size_mb": 6.90625,
+  "query_performance_summary": {
+    "SELECT": {
+      "query_count": 27,
+      "avg_time_ms": 19.92,
+      "max_time_ms": 102.18,
+      "min_time_ms": 0.82
+    }
+  },
+  "index_recommendations": [],
+  "optimization_suggestions": [],
+  "database_settings_recommendations": [
+    {
+      "category": "Database Configuration",
+      "severity": "medium",
+      "title": "Consider WAL journal mode",
+      "description": "WAL mode can improve concurrent access performance",
+      "current": "PRAGMA journal_mode = delete",
+      "recommended": "PRAGMA journal_mode = WAL",
+      "benefit": "Significant for concurrent workloads"
+    }
+  ],
+  "slow_queries_analysis": [
+    {
+      "query": "\n        SELECT u.username, o.total_amount, p.name\n        FROM users u\n        JOIN orders o ON u.id = o.user_id\n        JOIN products p ON p.name = o.product_name\n        WHERE u.age > 25\n        ",
+      "avg_time_ms": 102.18,
+      "frequency": 1,
+      "suggestions": []
+    }
+  ]
+}
